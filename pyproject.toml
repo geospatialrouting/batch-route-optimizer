@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "batch-route-optimizer"
+version = "0.3.0"
+description = "Batch routing and VRP solving over OSRM or Valhalla — chunked parallel distance matrices, capacity and time-window constraints, and CSV/JSON/GeoJSON export."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "geospatialrouting.com" }]
+keywords = ["vrp", "routing", "osrm", "valhalla", "distance-matrix", "logistics"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: GIS",
+]
+dependencies = [
+  "httpx>=0.27",
+  "click>=8.1",
+  "rich>=13.7",
+  "pydantic>=2.7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2",
+  "pytest-asyncio>=0.23",
+  "ruff>=0.6",
+]
+
+[project.scripts]
+batch-route-optimizer = "batch_route_optimizer.cli:main"
+bro = "batch_route_optimizer.cli:main"
+
+[project.urls]
+Homepage = "https://www.geospatialrouting.com"
+Source = "https://github.com/geospatialrouting/batch-route-optimizer"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/batch_route_optimizer"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "RET", "ARG", "PTH"]
+ignore = ["B008", "C401"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["ARG001", "ARG002", "ARG005", "E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-q"
+filterwarnings = ["error::DeprecationWarning:batch_route_optimizer.*"]

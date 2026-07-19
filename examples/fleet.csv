@@ -1,0 +1,3 @@
+id,capacity,depot,shift_start,shift_end,max_stops,count
+van_north,120,depot_north,08:00,17:00,12,3
+van_south,120,depot_south,08:00,17:00,12,2
